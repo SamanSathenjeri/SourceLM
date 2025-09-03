@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  frontend:
+    build: ./frontend
+    platform: linux/amd64
+    ports:
+      - "3000:3000"
+
+  backend:
+    build: ./backend
+    platform: linux/amd64
+    ports:
+      - "8080:8080"
+      - "5005:5005"
+  
+  python:
+    build: ./python
+    expose:
+      - "5000"
